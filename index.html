@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temis · El BOE de tu oposición, explicado y a tiempo</title>
+<meta name="description" content="Temis te avisa cuando el BOE toca tu oposición: convocatorias, cambios en tus temas y tests con preguntas oficiales. Apúntate a la lista de espera.">
+<meta property="og:title" content="Temis · El BOE de tu oposición, explicado y a tiempo">
+<meta property="og:description" content="Avisos de tu convocatoria, cambios en tus temas explicados y tests oficiales. Lista de espera abierta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<style>
+:root{--bg:#111111;--surface:#1a1a1a;--line:#2b2b2b;--ink:#ffffff;--muted:#a3a3a3;--gold:#e8b84d;--gold-ink:#1a1408;--ok:#51cf66;--err:#ff6b6b;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;text-decoration:none;color:var(--ink)}
+.brand .logo{height:34px;width:auto;color:var(--ink)}
+.top nav a{color:var(--muted);text-decoration:none;font-weight:500;margin-left:20px}
+.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:48px 0 72px}
+.pill{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:600;letter-spacing:.04em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin:18px 0 16px;letter-spacing:-.02em;font-weight:800}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--muted);font-size:1.15rem;max-width:34em;margin:0 0 28px}
+form.wait{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:12px;max-width:520px}
+label{font-size:.85rem;color:var(--muted);font-weight:500}
+input[type=email],select{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.check input{margin-top:4px;accent-color:var(--gold);width:18px;height:18px;flex:none}
+.check strong{color:var(--ink);font-weight:600}
+button.cta{background:var(--gold);color:var(--gold-ink);border:0;border-radius:12px;padding:15px 18px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+button.cta:disabled{opacity:.6;cursor:wait}
+.msg{font-size:.92rem;margin:0}.msg:empty{display:none}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.fine{font-size:.78rem;color:var(--muted);margin:0}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/19;border-radius:40px;border:10px solid #2a2a2a;background:#0c0c0c;padding:22px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone .bar{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card .cat{font-size:.68rem;font-weight:600;color:var(--gold);letter-spacing:.05em}
+.card .t{font-weight:600;font-size:.86rem;margin:4px 0 2px;line-height:1.3}
+.card .s{font-size:.74rem;color:var(--muted);line-height:1.35}
+.card.alert{border-color:var(--gold)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 28px;letter-spacing:-.01em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.feat .n{font-size:2rem;font-weight:800;color:var(--gold);line-height:1}
+.feat h3{margin:14px 0 6px;font-size:1.1rem}
+.feat p{margin:0;color:var(--muted)}
+.founder{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:linear-gradient(0deg,rgba(232,184,77,.08),rgba(232,184,77,.08)),var(--surface);border:1.5px solid var(--gold);border-radius:var(--r);padding:28px}
+.founder .big{font-size:3.2rem;font-weight:800;color:var(--gold);line-height:1}
+.founder p{margin:6px 0 0;color:var(--muted)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:20px;border-radius:var(--r);border:1px solid var(--line)}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-weight:800;margin-bottom:10px}
+.steps strong{display:block;margin-bottom:4px}
+.steps span{color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.85rem}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+.notice{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.sr{position:absolute;left:-9999px}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:24px}.phone{display:none}.grid3,.steps{grid-template-columns:1fr}.founder{grid-template-columns:1fr}.top nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><svg version="1.0" xmlns="http://www.w3.org/2000/svg"
+ class="logo" role="img" aria-label="Temis" viewBox="0 0 958.086825 1705.560686"
+ preserveAspectRatio="xMidYMid meet">
+
+<g transform="translate(-789.171905,2236.739459) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M9950 22338 c-163 -99 -203 -323 -77 -427 14 -11 17 -34 17 -136 l0
+-122 -51 -33 c-135 -87 -248 -363 -219 -535 15 -90 140 -331 232 -447 21 -27
+21 -27 8 -280 -22 -441 -23 -461 -42 -488 -25 -34 -24 -120 2 -170 29 -57 25
+-72 -30 -119 -28 -23 -59 -59 -69 -80 -23 -44 -45 -155 -37 -186 8 -30 -6 -39
+-89 -60 -156 -38 -243 -83 -411 -211 -98 -74 -199 -125 -256 -127 -51 -2 -60
+16 -19 38 46 23 57 52 34 83 -86 115 -294 65 -303 -73 -6 -83 -1 -95 52 -147
+l52 -50 -13 -62 c-7 -33 -41 -178 -76 -321 -78 -319 -117 -482 -145 -600 -22
+-94 -48 -204 -99 -415 -16 -69 -44 -183 -61 -255 -17 -71 -49 -204 -71 -295
+-38 -157 -49 -201 -85 -357 -8 -38 -28 -124 -45 -193 -29 -124 -40 -170 -58
+-252 -12 -54 -48 -208 -63 -268 -15 -61 -24 -70 -72 -70 -90 0 -86 -24 15
+-108 400 -330 1295 -323 1659 14 74 69 75 79 8 87 -28 4 -55 10 -59 14 -7 9
+-45 163 -229 938 -29 121 -83 346 -120 500 -38 154 -83 339 -100 410 -17 72
+-44 184 -60 250 -196 808 -231 957 -226 962 2 3 46 6 98 8 116 4 226 35 392
+112 269 125 408 149 497 88 85 -58 135 -57 235 7 27 17 67 33 89 35 62 7 248
+-39 386 -97 68 -28 168 -62 223 -75 54 -14 101 -27 104 -29 2 -3 -16 -90 -41
+-193 -43 -176 -119 -493 -187 -783 -16 -69 -59 -249 -95 -400 -36 -151 -72
+-302 -80 -335 -8 -33 -36 -152 -63 -265 -56 -233 -68 -285 -152 -645 -33 -143
+-70 -303 -81 -355 -12 -52 -23 -100 -25 -107 -3 -12 -16 -17 -86 -28 -55 -9
+-48 -26 34 -94 188 -155 447 -238 773 -248 389 -12 693 80 900 272 67 61 65
+74 -10 75 -59 0 -64 8 -86 110 -10 51 -32 148 -49 214 -16 67 -38 164 -49 216
+-11 52 -31 145 -46 205 -14 61 -30 128 -35 150 -39 166 -102 431 -155 650 -35
+143 -78 321 -94 395 -33 145 -48 207 -136 570 -108 441 -125 515 -127 555 l-3
+40 63 7 c236 31 366 231 220 342 -78 58 -166 55 -233 -8 -52 -50 -41 -96 25
+-96 29 0 38 -29 14 -47 -14 -11 -38 -13 -89 -10 -102 7 -194 50 -360 167 -84
+59 -197 106 -297 122 -93 15 -93 15 -95 87 -3 82 -32 143 -99 212 l-56 57 26
+75 c31 89 32 118 6 174 -18 40 -18 61 -13 328 7 321 2 309 82 187 l51 -78 0
+-128 0 -127 94 -167 c123 -217 256 -434 330 -536 60 -83 213 -246 231 -246 5
+0 23 25 39 56 75 143 246 181 396 89 194 -118 169 -398 -45 -499 -29 -14 -34
+-20 -25 -35 5 -10 141 -146 302 -302 161 -156 312 -304 335 -329 24 -25 157
+-162 297 -305 261 -268 295 -312 316 -405 7 -30 17 -67 22 -83 12 -32 16 -26
+-115 -181 -64 -74 -105 -133 -118 -166 -45 -118 -7 -301 101 -480 28 -46 42
+-85 50 -135 37 -228 75 -331 147 -403 116 -115 473 -241 765 -271 54 -5 105
+-14 115 -19 36 -21 -59 -24 -498 -18 l-442 6 8 -107 c11 -143 11 -166 -8 -243
+-68 -287 -93 -667 -63 -940 22 -192 74 -427 121 -542 14 -34 25 -65 25 -70 0
+-18 107 -248 152 -327 26 -46 48 -85 48 -87 0 -28 -174 179 -245 291 -62 97
+-170 328 -195 415 -13 44 -26 80 -29 80 -3 0 -25 -57 -49 -126 -59 -175 -157
+-430 -187 -487 -38 -72 -117 -275 -168 -432 -113 -350 -136 -435 -256 -945
+-103 -436 -173 -1015 -175 -1450 -1 -238 9 -316 54 -415 62 -138 499 -774 936
+-1365 123 -167 177 -243 225 -322 166 -274 190 -554 73 -842 -13 -33 -24 -63
+-24 -67 0 -4 -18 -47 -41 -96 -22 -48 -47 -104 -56 -123 -8 -19 -53 -110 -99
+-202 -294 -589 -501 -759 -974 -798 -311 -26 -390 -79 -390 -260 0 -47 7 -112
+15 -143 8 -32 15 -62 15 -66 0 -5 -30 -12 -67 -16 -194 -21 -294 -86 -320
+-210 l-8 -40 -95 -28 c-95 -27 -534 -139 -600 -152 -19 -4 -40 -11 -46 -16
+-14 -11 -18 -157 -6 -177 7 -10 718 -12 3523 -10 l3514 3 3 93 c3 88 2 93 -20
+102 -19 8 -283 78 -568 151 -63 17 -64 18 -67 126 -1 53 -7 101 -11 105 -5 5
+-53 14 -108 19 -118 13 -123 17 -94 64 43 70 80 156 80 187 l0 31 -77 -8
+c-113 -11 -105 -11 -270 -2 -84 5 -153 13 -153 17 0 4 19 14 43 22 40 13 42
+15 41 52 -2 67 -47 100 -137 102 -73 2 -90 15 -49 38 82 46 101 112 53 188
+-45 70 -101 93 -190 78 -175 -32 -287 28 -313 167 -24 132 113 459 322 768
+126 185 175 373 175 665 0 359 -69 587 -295 980 -46 80 -101 182 -122 228 -22
+48 -44 82 -50 80 -7 -3 -30 -33 -52 -69 -461 -750 -812 -1299 -1174 -1841
+-137 -205 -302 -453 -366 -552 -123 -187 -167 -233 -74 -74 31 51 157 264 281
+473 124 209 290 490 369 624 147 250 257 433 432 721 55 91 141 233 191 315
+50 83 114 186 142 230 44 69 247 409 577 965 51 85 128 216 171 290 43 74 98
+169 123 210 25 41 75 127 112 190 158 271 322 540 370 605 56 75 57 85 34 203
+-9 44 38 92 91 92 55 0 99 47 92 98 -21 139 -21 136 6 163 46 45 204 70 283
+43 63 -21 128 -66 150 -104 20 -34 105 -83 128 -74 54 21 79 153 42 223 -49
+93 -170 171 -296 190 -79 12 -158 44 -167 67 -3 8 4 38 15 67 11 28 31 81 45
+117 26 69 44 85 108 95 79 12 149 87 149 159 0 35 6 46 40 77 37 34 40 40 40
+92 0 43 4 59 18 69 59 42 66 116 18 189 -33 49 -34 42 23 151 41 77 57 97 92
+117 144 82 185 231 91 331 -121 126 -323 14 -326 -183 -2 -66 -5 -78 -46 -145
+-61 -102 -52 -100 -170 -23 -205 134 -186 95 -340 696 -80 314 -140 520 -175
+607 -14 34 -25 65 -25 69 0 11 -78 176 -207 436 -65 131 -126 256 -135 278 -9
+22 -35 83 -58 135 -136 310 -280 670 -280 699 0 8 8 23 17 33 15 17 15 22 -2
+76 -48 155 -76 213 -114 236 -28 18 -39 34 -50 72 -24 83 -117 291 -165 367
+-135 217 -276 321 -581 431 -229 83 -429 191 -476 257 -40 57 -88 253 -89 367
+0 38 19 24 33 -25 15 -51 33 -66 44 -36 19 52 105 155 118 141 2 -2 -11 -43
+-27 -93 -74 -221 -40 -309 157 -400 178 -83 209 -98 299 -152 101 -61 116 -62
+116 -2 0 22 7 69 16 103 20 76 22 152 5 194 -12 30 -12 34 13 67 135 177 11
+415 -266 508 -14 5 -16 16 -11 80 8 101 -15 150 -104 219 -53 42 -63 55 -58
+72 23 73 14 84 -95 110 -36 9 -103 25 -150 36 -47 11 -131 37 -187 57 -99 34
+-127 53 -82 53 32 0 364 -87 444 -116 39 -14 77 -28 86 -30 20 -7 130 135 166
+213 39 85 55 180 43 265 -20 140 -47 197 -146 298 -60 62 -75 84 -84 123 -29
+130 -111 219 -285 305 -105 53 -199 75 -300 72 -147 -5 -170 -3 -230 13 -133
+36 -283 10 -430 -76 -93 -54 -123 -95 -134 -181 -6 -46 -9 -51 -53 -75 -135
+-74 -179 -184 -122 -299 30 -60 33 -62 61 -23 32 42 103 85 183 110 l72 23 72
+-22 c298 -91 624 -213 641 -240 10 -16 -9 -12 -158 35 -78 25 -155 50 -172 54
+-146 43 -396 50 -486 13 -101 -40 -179 -126 -179 -197 0 -24 2 -25 68 -25 74
+-1 76 -1 442 -90 140 -34 259 -65 264 -71 24 -22 22 -22 -399 32 -324 41 -364
+38 -391 -28 -9 -20 -38 -71 -65 -112 -62 -93 -62 -115 2 -156 l46 -30 6 -80
+c8 -104 20 -174 36 -204 8 -14 15 -62 17 -108 6 -124 22 -142 189 -197 107
+-35 138 -56 164 -109 43 -89 69 -359 39 -400 -23 -29 -288 -89 -313 -70 -6 5
+-41 45 -78 89 -95 114 -344 332 -447 391 -25 15 -62 46 -84 70 -51 58 -107 86
+-177 87 -32 1 -65 8 -75 16 -34 26 -246 212 -349 305 -55 50 -154 138 -220
+197 -136 120 -247 233 -355 362 -87 104 -172 198 -435 478 -327 348 -427 469
+-563 677 -127 195 -159 286 -123 351 86 152 101 245 61 370 -19 60 -21 76 -12
+113 40 154 39 215 -3 243 -23 15 -27 15 -60 -5 -53 -31 -55 -29 -55 70 0 88 1
+92 34 132 49 61 57 81 63 156 18 214 -135 352 -287 259z m1031 -3855 c6 -32
+36 -159 65 -283 29 -124 62 -265 73 -315 11 -49 51 -218 89 -375 107 -438 177
+-733 232 -980 28 -124 65 -279 81 -345 16 -66 34 -140 39 -165 5 -25 21 -99
+36 -165 14 -66 26 -127 27 -135 2 -12 -11 -15 -73 -12 -41 1 -192 6 -335 10
+l-260 7 -3 1408 c-1 864 2 1407 7 1407 5 0 15 -26 22 -57z m-2221 -1368 l0
+-1405 -122 0 c-68 0 -219 -5 -337 -11 -117 -5 -215 -8 -217 -6 -2 2 4 39 15
+83 10 43 29 124 41 179 35 159 58 256 110 470 26 110 60 254 75 320 25 108 55
+235 146 615 16 69 34 143 39 165 18 77 91 381 121 505 17 68 48 203 70 298 37
+165 44 192 55 192 2 0 4 -632 4 -1405z m2128 8 l-3 -1398 -245 -6 c-135 -4
+-287 -10 -337 -14 -77 -7 -93 -6 -93 6 0 22 64 314 130 594 10 44 28 121 40
+170 11 50 45 191 75 315 66 272 130 540 151 635 9 39 31 131 50 205 19 74 45
+182 58 240 37 162 135 571 146 613 6 20 15 37 20 37 7 0 9 -506 8 -1397z
+m-2020 1252 c6 -27 36 -151 66 -275 30 -124 71 -292 91 -375 65 -274 114 -477
+186 -770 69 -284 109 -451 204 -865 26 -113 57 -246 70 -297 19 -77 20 -94 9
+-104 -7 -6 -18 -8 -23 -4 -6 3 -150 9 -321 14 -170 4 -312 9 -314 12 -5 4 -9
+2764 -5 2794 1 12 22 -60 37 -130z m5431 -901 c-17 -21 -98 -75 -229 -154
+-567 -343 -651 -465 -519 -758 79 -175 390 -557 562 -689 54 -42 75 -72 41
+-59 -27 10 -274 167 -364 231 -173 122 -350 325 -421 481 -164 362 -35 587
+426 742 172 58 301 112 395 166 99 57 134 70 109 40z m551 -1011 c62 -126 84
+-153 124 -153 31 0 36 -6 161 -207 406 -652 488 -805 580 -1078 71 -214 118
+-321 269 -615 272 -532 332 -675 407 -974 25 -98 127 -356 180 -455 25 -47 38
+-83 35 -96 -8 -32 -125 -205 -139 -205 -7 0 -47 31 -90 68 -209 184 -386 224
+-482 110 -83 -98 -55 -143 98 -158 98 -9 143 -38 210 -135 88 -128 88 -202 0
+-245 -89 -43 -96 -47 -111 -72 -21 -36 -8 -74 39 -118 25 -22 38 -42 34 -51
+-8 -23 -83 -67 -144 -86 -65 -21 -73 -33 -101 -148 -24 -101 -142 -346 -415
+-860 -23 -44 -68 -129 -100 -190 -32 -60 -91 -171 -131 -246 -40 -75 -98 -187
+-129 -248 -31 -62 -116 -219 -189 -349 -73 -130 -150 -268 -171 -307 -110
+-202 -331 -587 -520 -905 -83 -140 -176 -298 -205 -350 -29 -52 -81 -140 -115
+-195 -34 -55 -86 -143 -115 -195 -30 -52 -104 -178 -165 -280 -62 -102 -139
+-232 -172 -290 -34 -58 -122 -207 -197 -332 -138 -231 -293 -509 -556 -993
+-18 -33 -59 -105 -90 -160 -32 -55 -77 -136 -100 -180 -54 -103 -54 -102 -102
+-107 -42 -4 -60 11 -40 35 11 13 132 228 132 234 0 6 281 567 289 578 5 6 34
+60 66 120 32 61 68 128 80 150 79 141 178 314 315 550 210 362 514 888 613
+1060 44 77 155 266 245 420 91 154 200 339 242 410 74 126 136 236 292 515
+142 255 311 555 338 600 37 61 164 288 184 327 51 101 -17 544 -131 853 -41
+110 -159 372 -214 474 -72 135 -209 459 -209 497 0 36 19 10 68 -94 34 -72 76
+-137 142 -219 116 -147 127 -152 90 -35 -64 202 -77 440 -46 837 27 344 29
+469 12 778 -21 365 -50 535 -158 911 -37 128 -40 147 -29 177 20 56 -14 189
+-97 379 -37 87 -106 210 -122 220 -18 11 -10 24 25 41 67 31 81 110 48 253
+l-17 73 29 22 c131 94 161 130 176 211 13 71 7 138 -25 260 -26 99 -28 86 28
+220 21 50 28 46 76 -52z m-762 -1641 c9 -510 -64 -781 -381 -1411 -314 -623
+-412 -920 -458 -1379 -9 -89 -15 -120 -23 -112 -20 20 -14 592 7 740 53 366
+171 710 362 1055 314 566 438 883 451 1150 7 148 12 181 27 166 8 -8 13 -75
+15 -209z m-1950 -1794 c44 -234 97 -376 282 -753 59 -121 118 -242 130 -270
+12 -27 33 -74 46 -103 13 -29 24 -55 24 -57 0 -3 9 -24 19 -48 53 -115 126
+-361 172 -577 52 -248 97 -669 119 -1120 6 -124 18 -313 26 -420 23 -298 27
+-398 15 -380 -6 8 -11 29 -11 47 0 18 -4 54 -9 80 -5 26 -15 86 -21 133 -12
+79 -28 179 -50 310 -6 30 -17 102 -25 160 -14 98 -25 162 -45 270 -5 25 -13
+72 -19 105 -87 483 -220 979 -322 1202 -16 35 -29 66 -29 68 0 4 -105 252
+-165 390 -80 186 -145 396 -182 590 -28 153 -17 708 16 760 3 6 9 -66 12 -160
+4 -93 11 -196 17 -227z m2303 -209 c-88 -410 -238 -887 -484 -1539 -63 -165
+-216 -607 -240 -690 -14 -50 -33 -120 -73 -270 -56 -212 -88 -418 -109 -706
+-16 -215 -14 -288 16 -577 24 -228 -22 -94 -95 273 -102 519 -62 1098 112
+1625 85 255 151 401 449 995 225 446 316 654 375 850 63 209 90 231 49 39z
+m-2717 -1991 c30 -108 38 -339 13 -355 -28 -17 -57 50 -57 132 0 134 29 279
+44 223z m2836 -3408 c0 -254 -74 -667 -152 -848 -135 -312 -286 -427 -698
+-533 -194 -49 -213 -43 -72 24 463 222 821 752 887 1312 8 71 15 131 15 133 0
+2 5 0 10 -3 6 -3 10 -42 10 -85z"/>
+</g>
+</svg>
+TEMIS</a>
+    <nav><a href="#que-es">Qué es</a><a href="#fundador">Socio fundador</a><a href="#preguntas">Preguntas</a></nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="pill">PARA OPOSITORES · ANDROID EN 2027</span>
+        <h1>El BOE de tu oposición, <em>explicado y a tiempo.</em></h1>
+        <p class="lead">Temis lee el BOE cada mañana y te avisa solo de lo que toca tu oposición: la convocatoria, los plazos y los cambios en tus temas, en lenguaje claro.</p>
+
+        <form class="wait" id="wait" novalidate>
+          <div>
+            <label for="email">Tu correo</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com">
+          </div>
+          <div>
+            <label for="opo">¿Qué oposición preparas?</label>
+            <select id="opo" name="oposicion" required>
+              <option value="">Elige una</option>
+              <option>Auxiliar Administrativo del Estado (C2)</option>
+              <option>Administrativo del Estado (C1)</option>
+              <option>Gestión de la Administración Civil (A2)</option>
+              <option>Informática (TAI / GSI)</option>
+              <option>Justicia (Auxilio, Tramitación, Gestión)</option>
+              <option>Educación (Maestros / Secundaria)</option>
+              <option>Sanidad</option>
+              <option>Policía / Guardia Civil</option>
+              <option>Hacienda</option>
+              <option>Correos</option>
+              <option>Administración autonómica o local</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" id="tester" name="tester"> <span><strong>Quiero probarla antes que nadie.</strong> Necesitarás un correo de Gmail para la prueba en Google Play.</span></label>
+          <label class="check"><input type="checkbox" id="rgpd" name="rgpd" required> <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que Temis me escriba sobre el lanzamiento. Puedo darme de baja cuando quiera.</span></label>
+          <button class="cta" type="submit" id="send">Apuntarme como socio fundador</button>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          <p class="fine">Gratis. Sin spam: solo te escribiremos para la prueba y el lanzamiento.</p>
+        </form>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="bar"><span>Hoy</span><span>Para ti</span></div>
+        <div class="card alert"><div class="cat">TU OPOSICIÓN · CONVOCATORIA</div><div class="t">Salen 1.450 plazas de Auxiliar Administrativo del Estado</div><div class="s">Plazo: 20 días hábiles. Tasa 11,66 €. Examen con Windows 11 y Microsoft 365.</div></div>
+        <div class="card"><div class="cat">TU TEMA 12 · CAMBIO</div><div class="t">Se modifica una ley de tu programa</div><div class="s">Qué cambia, en tres líneas, y desde cuándo.</div></div>
+        <div class="card"><div class="cat">TU OPOSICIÓN · ADMITIDOS</div><div class="t">Lista provisional publicada</div><div class="s">Tienes 10 días hábiles para subsanar si no apareces.</div></div>
+        <div class="card"><div class="cat">TEST · OFICIAL INAP</div><div class="t">10 preguntas de exámenes reales</div><div class="s">Con penalización de 1/3, como en el examen.</div></div>
+      </div>
+    </div>
+
+    <section id="que-es">
+      <h2>Todo lo de tu oposición, en un sitio</h2>
+      <div class="grid3">
+        <div class="feat"><div class="n">01</div><h3>Te avisa a tiempo</h3><p>Convocatorias, listas de admitidos, fechas de examen y plazos de tu oposición, el mismo día que salen en el BOE.</p></div>
+        <div class="feat"><div class="n">02</div><h3>Cambios en tus temas</h3><p>Si una ley de tu programa cambia, te dice qué tema toca y qué cambia, sin jerga.</p></div>
+        <div class="feat"><div class="n">03</div><h3>Tests oficiales</h3><p>Preguntas de exámenes oficiales, con la penalización real. Nada copiado de academias.</p></div>
+      </div>
+    </section>
+
+    <section id="fundador">
+      <div class="founder">
+        <div class="big">3 meses</div>
+        <div>
+          <h2 style="margin:0">de Temis Pro gratis para los socios fundadores</h2>
+          <p>Apúntate antes del lanzamiento y, cuando llegue la versión de pago, tendrás 3 meses gratis y la insignia de fundador. Invita a otros opositores y suma un mes más por cada 3.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cómo funciona</h2>
+      <ol class="steps">
+        <li><strong>Elige tu oposición</strong><span>y los temas que te interesan.</span></li>
+        <li><strong>Temis lee el BOE</strong><span>cada mañana, con inteligencia artificial.</span></li>
+        <li><strong>Te llega el aviso</strong><span>al móvil, explicado y con enlace al texto oficial.</span></li>
+      </ol>
+    </section>
+
+    <section id="preguntas">
+      <h2>Preguntas</h2>
+      <details><summary>¿Temis es una app oficial?</summary><p>No. Temis no está vinculada al BOE, al BORME ni a ninguna administración pública. Usamos los datos abiertos de boe.es (Agencia Estatal Boletín Oficial del Estado) y cada aviso enlaza al texto oficial para que lo compruebes.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>La beta será gratuita. Más adelante habrá una versión Pro de pago; los socios fundadores la tendrán gratis 3 meses.</p></details>
+      <details><summary>¿Cuándo sale y en qué móviles?</summary><p>Primero en Android, a través de Google Play, en la primavera de 2027. Si te apuntas, te avisamos antes que a nadie.</p></details>
+      <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo lo usamos para avisarte de la prueba y del lanzamiento. No lo cedemos a nadie y puedes pedir que lo borremos cuando quieras.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>© 2026 Temis · <a href="mailto:apptemis.contacto@gmail.com">apptemis.contacto@gmail.com</a></span>
+      <span><a href="privacidad.html">Privacidad</a> · @apptemis en TikTok, Instagram, X y YouTube</span>
+    </div>
+    <p class="notice">Temis no es una app oficial y no está vinculada al BOE, al BORME ni a ninguna administración pública. Fuente de los datos: boe.es (Agencia Estatal Boletín Oficial del Estado).</p>
+  </footer>
+</div>
+
+<script>
+// Configuración: rellena con los datos de tu proyecto de Supabase (la clave "anon/publishable", nunca la secreta)
+const SUPABASE_URL = "https://pnmetflrgzudbclelmwc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_wc2Wuw9JM_ieyzOiUFtjfg_fA8wnYTq";
+
+const form = document.getElementById("wait"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.className = "msg"; msg.textContent = "";
+  const email = form.email.value.trim(), oposicion = form.oposicion.value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Revisa el correo."; form.email.focus(); return; }
+  if (!oposicion) { msg.className = "msg err"; msg.textContent = "Elige tu oposición."; form.oposicion.focus(); return; }
+  if (!form.rgpd.checked) { msg.className = "msg err"; msg.textContent = "Necesitamos que aceptes la política de privacidad."; return; }
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    if (SUPABASE_URL.startsWith("PON_")) throw new Error("demo");
+    const r = await fetch(SUPABASE_URL + "/rest/v1/lista_espera", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify({ email, oposicion, quiere_testear: form.tester.checked, consentimiento: true, origen: new URLSearchParams(location.search).get("ref") || null })
+    });
+    if (r.status === 409) { msg.className = "msg ok"; msg.textContent = "Ya estabas en la lista. ¡Gracias!"; }
+    else if (!r.ok) throw new Error(r.status);
+    else { msg.className = "msg ok"; msg.textContent = "¡Dentro! Eres socio fundador. Te escribiremos antes del lanzamiento."; form.reset(); }
+  } catch (err) {
+    msg.className = "msg " + (err.message === "demo" ? "ok" : "err");
+    msg.textContent = err.message === "demo" ? "Vista previa: el formulario se activará al conectar Supabase." : "No se ha podido enviar. Inténtalo de nuevo en un momento.";
+  } finally { btn.disabled = false; btn.textContent = "Apuntarme como socio fundador"; }
+});
+</script>
+</body>
+</html>
