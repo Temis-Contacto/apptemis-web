@@ -48,6 +48,8 @@ button.cta:disabled{opacity:.6;cursor:wait}
 section{padding:64px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 28px;letter-spacing:-.01em}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}}
 .feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .feat .n{font-size:2rem;font-weight:800;color:var(--gold);line-height:1}
 .feat h3{margin:14px 0 6px;font-size:1.1rem}
@@ -283,10 +285,11 @@ TEMIS</a>
 
     <section id="que-es">
       <h2>Todo lo de tu oposición, en un sitio</h2>
-      <div class="grid3">
+      <div class="grid3 grid4">
         <div class="feat"><div class="n">01</div><h3>Te avisa a tiempo</h3><p>Convocatorias, listas de admitidos, fechas de examen y plazos de tu oposición, el mismo día que salen en el BOE.</p></div>
         <div class="feat"><div class="n">02</div><h3>Cambios en tus temas</h3><p>Si una ley de tu programa cambia, te dice qué tema toca y qué cambia, sin jerga.</p></div>
         <div class="feat"><div class="n">03</div><h3>Tests oficiales</h3><p>Preguntas de exámenes oficiales, con la penalización real. Nada copiado de academias.</p></div>
+        <div class="feat"><div class="n">04</div><h3>Seguimiento para empresas</h3><p>Para despachos, gestorías y empresas: vigila sociedades en el BORME y los cambios fiscales y laborales del BOE que te afectan.</p></div>
       </div>
     </section>
 
