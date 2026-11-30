@@ -249,9 +249,12 @@ TEMIS</a>
             <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com">
           </div>
           <div>
-            <label for="opo">¿Qué oposición preparas?</label>
-            <select id="opo" name="oposicion" required>
-              <option value="">Elige una</option>
+            <label for="opo">¿Preparas alguna oposición? <span style="font-weight:400;opacity:.7">(opcional)</span></label>
+            <select id="opo" name="oposicion">
+              <option value="">Prefiero no decirlo</option>
+              <option>No oposito: solo quiero estar al día del BOE</option>
+              <option>Despacho, gestoría o empresa</option>
+              <optgroup label="Oposiciones">
               <option>Auxiliar Administrativo del Estado (C2)</option>
               <option>Administrativo del Estado (C1)</option>
               <option>Gestión de la Administración Civil (A2)</option>
@@ -263,7 +266,8 @@ TEMIS</a>
               <option>Hacienda</option>
               <option>Correos</option>
               <option>Administración autonómica o local</option>
-              <option>Otra</option>
+              <option>Otra oposición</option>
+              </optgroup>
             </select>
           </div>
           <label class="check"><input type="checkbox" id="tester" name="tester"> <span><strong>Quiero probarla antes que nadie.</strong> Necesitarás un correo de Gmail para la prueba en Google Play.</span></label>
@@ -339,9 +343,8 @@ const form = document.getElementById("wait"), msg = document.getElementById("msg
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   msg.className = "msg"; msg.textContent = "";
-  const email = form.email.value.trim(), oposicion = form.oposicion.value;
+  const email = form.email.value.trim(), oposicion = form.oposicion.value || "Sin especificar";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Revisa el correo."; form.email.focus(); return; }
-  if (!oposicion) { msg.className = "msg err"; msg.textContent = "Elige tu oposición."; form.oposicion.focus(); return; }
   if (!form.rgpd.checked) { msg.className = "msg err"; msg.textContent = "Necesitamos que aceptes la política de privacidad."; return; }
   btn.disabled = true; btn.textContent = "Enviando…";
   try {
