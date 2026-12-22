@@ -28,7 +28,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .lead{color:var(--muted);font-size:1.15rem;max-width:34em;margin:0 0 28px}
 form.wait{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:12px;max-width:520px}
 label{font-size:.85rem;color:var(--muted);font-weight:500}
-input[type=email],select{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink);font:inherit}
+input[type=email],input[type=text],select{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink);font:inherit}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
 .check input{margin-top:4px;accent-color:var(--gold);width:18px;height:18px;flex:none}
@@ -249,26 +249,21 @@ TEMIS</a>
             <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com">
           </div>
           <div>
-            <label for="opo">¿Preparas alguna oposición? <span style="font-weight:400;opacity:.7">(opcional)</span></label>
-            <select id="opo" name="oposicion">
-              <option value="">Prefiero no decirlo</option>
-              <option>No oposito: solo quiero estar al día del BOE</option>
-              <option>Despacho, gestoría o empresa</option>
-              <optgroup label="Oposiciones">
-              <option>Auxiliar Administrativo del Estado (C2)</option>
-              <option>Administrativo del Estado (C1)</option>
-              <option>Gestión de la Administración Civil (A2)</option>
-              <option>Informática (TAI / GSI)</option>
-              <option>Justicia (Auxilio, Tramitación, Gestión)</option>
-              <option>Educación (Maestros / Secundaria)</option>
-              <option>Sanidad</option>
-              <option>Policía / Guardia Civil</option>
-              <option>Hacienda</option>
-              <option>Correos</option>
-              <option>Administración autonómica o local</option>
-              <option>Otra oposición</option>
-              </optgroup>
+            <label for="uso">¿Para qué vas a usar Temis? <span style="font-weight:400;opacity:.7">(opcional)</span></label>
+            <select id="uso" name="uso">
+              <option value="">Elige una opción</option>
+              <option>Enterarme de ayudas y becas</option>
+              <option>Vivienda y alquiler</option>
+              <option>Impuestos y autónomos</option>
+              <option>Mi trabajo: despacho, gestoría o empresa</option>
+              <option value="oposicion">Preparar una oposición</option>
+              <option>Estar al día del BOE</option>
+              <option>Otra cosa</option>
             </select>
+          </div>
+          <div id="opo-campo" hidden>
+            <label for="opo">¿Qué oposición preparas? <span style="font-weight:400;opacity:.7">(opcional)</span></label>
+            <input id="opo" name="oposicion" type="text" maxlength="65" autocomplete="off" placeholder="Por ejemplo: Auxiliar Administrativo del Estado">
           </div>
           <label class="check"><input type="checkbox" id="tester" name="tester"> <span><strong>Quiero probarla antes que nadie.</strong> Necesitarás un correo de Gmail para la prueba en Google Play.</span></label>
           <label class="check"><input type="checkbox" id="rgpd" name="rgpd" required> <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que Temis me escriba sobre el lanzamiento. Puedo darme de baja cuando quiera.</span></label>
@@ -340,10 +335,22 @@ const SUPABASE_URL = "https://pnmetflrgzudbclelmwc.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_wc2Wuw9JM_ieyzOiUFtjfg_fA8wnYTq";
 
 const form = document.getElementById("wait"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+const opoCampo = document.getElementById("opo-campo");
+function mostrarOposicion() { opoCampo.hidden = form.uso.value !== "oposicion"; }
+form.uso.addEventListener("change", mostrarOposicion);
+mostrarOposicion();
+
+// Todo se guarda en la columna "oposicion" (máximo 80 caracteres)
+function respuestaUso() {
+  if (form.uso.value !== "oposicion") return form.uso.value || "Sin especificar";
+  const cual = form.oposicion.value.trim();
+  return cual ? "Oposición: " + cual : "Oposición sin especificar";
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   msg.className = "msg"; msg.textContent = "";
-  const email = form.email.value.trim(), oposicion = form.oposicion.value || "Sin especificar";
+  const email = form.email.value.trim(), oposicion = respuestaUso();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = "msg err"; msg.textContent = "Revisa el correo."; form.email.focus(); return; }
   if (!form.rgpd.checked) { msg.className = "msg err"; msg.textContent = "Necesitamos que aceptes la política de privacidad."; return; }
   btn.disabled = true; btn.textContent = "Enviando…";
@@ -356,7 +363,7 @@ form.addEventListener("submit", async (e) => {
     });
     if (r.status === 409) { msg.className = "msg ok"; msg.textContent = "Ya estabas en la lista. ¡Gracias!"; }
     else if (!r.ok) throw new Error(r.status);
-    else { msg.className = "msg ok"; msg.textContent = "¡Dentro! Eres socio fundador. Te escribiremos antes del lanzamiento."; form.reset(); }
+    else { msg.className = "msg ok"; msg.textContent = "¡Dentro! Eres socio fundador. Te escribiremos antes del lanzamiento."; form.reset(); mostrarOposicion(); }
   } catch (err) {
     msg.className = "msg " + (err.message === "demo" ? "ok" : "err");
     msg.textContent = err.message === "demo" ? "Vista previa: el formulario se activará al conectar Supabase." : "No se ha podido enviar. Inténtalo de nuevo en un momento.";
